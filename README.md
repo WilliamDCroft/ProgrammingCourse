@@ -90,6 +90,8 @@ Lesson21: Pointers in C
 
 Lesson22: Arrays in C
 
+Intro to MS-DOS ASM
+
 ## About
 
 Full course outline available on request. I'm a Senior Application
