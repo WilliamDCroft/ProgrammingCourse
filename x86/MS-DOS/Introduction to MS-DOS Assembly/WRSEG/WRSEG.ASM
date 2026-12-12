@@ -10,22 +10,22 @@
     mov ds, ax
 
     mov ax, cs; 6688
-    call prntNbr
+    call printNumber
 
     mov ax, ds; 6784
-    call prntNbr
+    call printNumber
 
     mov ax, ss; 6816
-    call prntNbr
+    call printNumber
 
     mov ax, es; 6432
-    call prntNbr
+    call printNumber
 
     mov ax, 4C00h
     int 21h
 
 ; number ax
-prntNbr:
+printNumber:
     push bp
     ; cdelc BP, SI, DI, DS, SS, SP
     push di
@@ -42,28 +42,28 @@ prntNbr:
     xor cx, cx
     mov bx, 10
     xor di, di
-atoiLoop:
+itoaLoop:
     ; divide by 10, push remainder to stack, increment count
     xor dx, dx
     div bx
     push dx
     inc cx
     cmp ax, 0
-    je atoiPartTwo
-    jmp atoiLoop
+    je itoaPartTwo
+    jmp itoaLoop
 
-atoiPartTwo:
+itoaPartTwo:
     ; keep poping off the stack until cx is 0
     cmp cx, 0
-    je atoiEnd
+    je itoaEnd
     pop ax
     add al, "0"
     mov byte ptr [number+di], al
     inc di; move to next byte in number
     dec cx; count down
-    jmp atoiPartTwo
+    jmp itoaPartTwo
 
-atoiEnd:
+itoaEnd:
     ; print
     mov ah, 09h
     lea dx, number
