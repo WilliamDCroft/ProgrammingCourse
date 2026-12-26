@@ -92,6 +92,8 @@ Lesson22: Arrays in C
 
 Intro to MS-DOS ASM
 
+How The CRT Constructs Commandline Arguments in MS-DOS
+
 ## About
 
 Full course outline available on request. I'm a Senior Application
