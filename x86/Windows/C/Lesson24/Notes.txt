@@ -1,0 +1,91 @@
+TEB layout (x64 Windows), accessed via GS
+Thread Environment Block
+0x00  Exception list (mainly meaningful for 32-bit code)
+0x08  Stack base
+0x10  Stack limit
+0x18  Subsystem TIB
+0x20  Fiber data
+0x28  Arbitrary user pointer
+0x30  Pointer to the TEB itself
+0x38  Environment pointer
+0x40  Process ID
+0x48  Thread ID
+0x50  Active RPC handle
+0x58  Thread local storage pointer
+0x60  Pointer to the PEB
+0x68  Last error value (GetLastError)
+
+PEB layout (x64 Windows), accessed via gs:[60h]
+Process Environment Block
+0x000  InheritedAddressSpace
+0x001  ReadImageFileExecOptions
+0x002  BeingDebugged
+0x003  BitField
+0x008  Mutant
+0x010  ImageBaseAddress
+0x018  Ldr (loaded module lists)
+0x020  ProcessParameters
+0x028  SubSystemData
+0x030  ProcessHeap
+0x038  FastPebLock
+0x040  AtlThunkSListPtr
+0x048  IFEOKey
+0x050  CrossProcessFlags
+0x058  KernelCallbackTable
+0x060  SystemReserved
+0x064  AtlThunkSListPtr32
+0x068  ApiSetMap
+0x070  TlsExpansionCounter
+0x078  TlsBitmap
+0x080  TlsBitmapBits
+0x088  ReadOnlySharedMemoryBase
+0x090  SharedData
+0x098  ReadOnlyStaticServerData
+0x0A0  AnsiCodePageData
+0x0A8  OemCodePageData
+0x0B0  UnicodeCaseTableData
+0x0B8  NumberOfProcessors
+0x0BC  NtGlobalFlag
+0x0C0  CriticalSectionTimeout
+0x0C8  HeapSegmentReserve
+0x0D0  HeapSegmentCommit
+0x0D8  HeapDeCommitTotalFreeThreshold
+0x0E0  HeapDeCommitFreeBlockThreshold
+0x0E8  NumberOfHeaps
+0x0EC  MaximumNumberOfHeaps
+0x0F0  ProcessHeaps
+
+RTL_USER_PROCESS_PARAMETERS (x64 Windows)
+0x000  MaximumLength            ULONG
+0x004  Length                   ULONG
+0x008  Flags                    ULONG
+0x00C  DebugFlags               ULONG
+0x010  ConsoleHandle            HANDLE
+0x018  ConsoleFlags             ULONG (+4 padding)
+0x020  StandardInput            HANDLE
+0x028  StandardOutput           HANDLE
+0x030  StandardError            HANDLE
+0x038  CurrentDirectory         CURDIR (path string + handle, 0x18 bytes)
+0x050  DllPath                  UNICODE_STRING
+0x060  ImagePathName            UNICODE_STRING
+0x070  CommandLine              UNICODE_STRING
+0x080  Environment              PVOID
+0x088  StartingX                ULONG
+0x08C  StartingY                ULONG
+0x090  CountX                   ULONG
+0x094  CountY                   ULONG
+0x098  CountCharsX              ULONG
+0x09C  CountCharsY              ULONG
+0x0A0  FillAttribute            ULONG
+0x0A4  WindowFlags              ULONG
+0x0A8  ShowWindowFlags          ULONG (+4 padding)
+0x0B0  WindowTitle              UNICODE_STRING
+0x0C0  DesktopInfo              UNICODE_STRING
+0x0D0  ShellInfo                UNICODE_STRING
+0x0E0  RuntimeData              UNICODE_STRING
+0x0F0  CurrentDirectores[32]    RTL_DRIVE_LETTER_CURDIR (0x18 bytes each)
+0x3F0  EnvironmentSize          SIZE_T
+0x3F8  EnvironmentVersion       SIZE_T
+0x400  PackageDependencyData    PVOID
+0x408  ProcessGroupId           ULONG
+0x40C  LoaderThreads            ULONG
